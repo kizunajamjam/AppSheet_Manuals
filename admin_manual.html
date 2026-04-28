@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>売上管理システム 管理者用マニュアル</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Password Modal Styles */
+    #password-modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(248, 250, 252, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .password-box {
+      background: var(--surface);
+      padding: 3rem;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    .password-box h2 {
+      border: none;
+      margin-top: 0;
+      padding-bottom: 0;
+    }
+    .password-input {
+      width: 100%;
+      padding: 1rem;
+      margin: 1.5rem 0;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1.1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .password-input:focus {
+      border-color: var(--primary);
+    }
+    .password-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .password-btn:hover {
+      background: var(--primary-hover);
+    }
+    .error-msg {
+      color: var(--warning-text);
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Password Modal -->
+  <div id="password-modal">
+    <div class="password-box">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">🔒</div>
+      <h2>管理者専用</h2>
+      <p style="margin-bottom: 0;">閲覧するには以下のパスワードを入力してください。</p>
+      <input type="password" id="pwd" class="password-input" placeholder="パスワードを入力" autocomplete="off">
+      <button class="password-btn" onclick="checkPwd()">閲覧する</button>
+      <p id="err" class="error-msg">パスワードが間違っています。</p>
+      <div style="margin-top: 1.5rem;">
+        <a href="index.html" class="home-link" style="display: inline-block;">← トップページに戻る</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content (Hidden by default) -->
+  <div id="main-app" style="display: none;">
+    <header>
+      <div class="header-title">⚙️ 売上管理システム マニュアル</div>
+      <a href="index.html" class="home-link">ホームへ戻る</a>
+    </header>
+
+    <div class="container">
+      <h1>管理者用 操作マニュアル</h1>
+      
+      <div class="toc">
+        <h3>目次</h3>
+        <ul>
+          <li><a href="#section-1">1. データ一覧と代理修正</a></li>
+          <li><a href="#section-2">2. 【重要】店舗とユーザーの登録手順</a></li>
+          <li><a href="#section-3">3. 全体の集計確認（ダッシュボード）</a></li>
+          <li><a href="#section-4">4. 集計機能・変更ログ</a></li>
+          <li><a href="#section-5">5. よくある報告事項</a></li>
+          <li><a href="#section-6">6. 👑【オーナー専用】AppSheetへのサインインとアクセス権付与</a></li>
+        </ul>
+      </div>
+
+      <section id="section-1" class="step-card">
+        <h2>1. データ一覧と代理修正</h2>
+        <p>店長の権限制限上、<strong>店長は「当日入力したデータしか修正・削除ができない」</strong>仕様になっています。翌日以降のデータ修正は管理者が行います。</p>
+        <ol>
+          <li>メニューの <strong>「売上履歴」</strong> または集計画面を開きます。</li>
+          <li>該当する日付・店舗のデータを探し、詳細画面を開きます。
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775910862156_cropped.jpg" alt="データの代理修正画面">
+            </div>
+          </li>
+          <li>画面の右下（または右上）に表示されている丸い <strong>「✏️（鉛筆マークのボタン）」</strong> 等をクリックして内容を直し、「Save」を押します。削除したい場合は <strong>「🗑️（ゴミ箱マーク）」</strong> をクリックしてください。</li>
+        </ol>
+      </section>
+
+      <section id="section-2" class="step-card">
+        <h2>2. 【重要】店舗とユーザーの登録手順</h2>
+        <p>システムに新しい店長や店舗を追加するアプリ側での順序です。</p>
+        <div class="alert alert-warning">
+          <div class="alert-icon">⚠️</div>
+          <div class="alert-content">
+            <strong>必ず登録順序はお守りください</strong>
+            「ユーザーを登録する」 → 「店舗を登録する」 の順で行ってください。
+          </div>
+        </div>
+
+        <h3>ステップ1：アプリ内でユーザーを作成する（ユーザーマスタ）</h3>
+        <ol>
+          <li>メニューから <strong>「ユーザーマスタ」</strong> を開きます。</li>
+          <li><strong>「＋（追加ボタン）」</strong> をクリックして新規フォームを開きます。
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775910862076_cropped.jpg" alt="ユーザーマスタ追加画面">
+            </div>
+          </li>
+          <li>以下の情報を入力します。
+            <ul>
+              <li><strong>メールアドレス</strong>: ログイン認証に使用するGoogleアカウント（Gmail等）を入力します。</li>
+              <li><strong>権限</strong>: 「店長」または「管理者」を選択します。
+                <div style="margin-top: 0.5rem; padding: 0.5rem 1rem; background: #fee2e2; border-left: 4px solid #ef4444; border-radius: 4px; font-size: 0.9rem; color: #991b1b;">
+                  <strong>⚠️注意：</strong>ここで「管理者」を付与して作成したメンバーは、<strong>他店を含む全店舗の売上データが閲覧可能</strong>になります。通常の各店舗スタッフを追加する場合は、必ず「店長」を選択してください。
+                </div>
+              </li>
+              <li><strong>氏名</strong>: 氏名を入力します。</li>
+            </ul>
+          </li>
+          <li><strong>「Save（保存）」</strong> を押します。</li>
+        </ol>
+
+        <h3>ステップ2：店舗を作成する（店舗マスタ）</h3>
+        <ol>
+          <li>メニューから <strong>「店舗マスタ」</strong> を開きます。
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775910862149_cropped.jpg" alt="店舗マスタ一覧画面">
+            </div>
+          </li>
+          <li><strong>「＋（追加ボタン）」</strong> をクリックします。
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775910862173_cropped.jpg" alt="店舗マスタ追加画面">
+            </div>
+          </li>
+          <li>以下の情報を入力します。
+            <ul>
+              <li><strong>店舗名</strong>: 店舗名を入力します。</li>
+              <li><strong>責任者（店長メールアドレス）</strong>: ステップ1で登録したユーザーのメールアドレスをリストから選択します。</li>
+            </ul>
+          </li>
+          <li><strong>「Save（保存）」</strong> を押します。</li>
+        </ol>
+        <p>※この「責任者」設定に基づいて、店長アカウントからは「担当する店舗のデータしか見えない」という制御がかかる仕組みになっています。</p>
+      </section>
+
+      <section id="section-3" class="step-card">
+        <h2>3. 全体の集計確認（ダッシュボード）</h2>
+        <p>管理者権限を持つユーザーは、下部メニューの <strong>「売上ダッシュボード」</strong> から、全店舗を横断した集計グラフを確認できます。「売上推移」や「店舗ごとの比較」などが視覚的に把握できます。</p>
+      </section>
+
+      <section id="section-4" class="step-card">
+        <h2>4. 集計機能・変更ログ</h2>
+        
+        <h3>集計メニューの活用</h3>
+        <p>画面下部のメニュータブ（「日次・月次集計」や「店舗別集計」）を切り替えることで、以下のように年月や店舗ごとの売上合計を一覧で確認することができます。</p>
+        <div class="screenshot-wrapper">
+          <img src="images/media__1775911195440_cropped.jpg" alt="集計画面">
+        </div>
+
+        <h3>変更ログ</h3>
+        <p>データの更新履歴を一覧で確認することができます。</p>
+        <div class="screenshot-wrapper">
+          <img src="images/media__1775910862164_cropped.jpg" alt="変更ログ画面">
+        </div>
+      </section>
+
+      <section id="section-5" class="step-card">
+        <h2>5. よくある報告事項</h2>
+        
+        <h3>Q. 店長が「ログイン後に画面が真っ白に表示される」と言っている</h3>
+        <p>A. 「ユーザーマスタ」に登録したメールアドレスとは異なるアカウント（普段の個人アカウント等）でログインしている場合に発生します。登録したメールアドレスに間違いがないかマスタを確認し、正しいアカウントでログインし直すようにお伝えください。</p>
+
+        <h3>Q. 店長が入力したデータが表示されない</h3>
+        <p>A. アプリ画面上の右上の「同期ボタン（丸い矢印）」をクリックして手動で最新化させてください。それでも更新されない場合は、店長側の端末がオフラインのためデータが送信待ちになっている可能性があります。</p>
+      </section>
+
+      <section id="section-6" class="step-card" style="border-top: 4px solid #d97706;">
+        <h2 style="color: #d97706;">👑【オーナー専用】AppSheetへのサインインとアクセス権付与</h2>
+        <p>このセクションは、オーナー様が「初めてAppSheetの開発画面にログインし、新しいスタッフにシステムへのアクセス権限（シェア）を与える」ための専用手順です。</p>
+
+        <h3>ステップ1：AppSheetの公式サイトにログインする</h3>
+        <ol>
+          <li>AppSheetの公式サイト（appsheet.com）にアクセスし、中央の「Get started」や右上の「Sign in」をクリックします。
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775950846232.png" alt="AppSheetトップ画面">
+            </div>
+          </li>
+          <li>サインインプロバイダーの一覧から「Google」アカウントをクリックします。
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775950848334.png" alt="Googleを選択">
+            </div>
+          </li>
+          <li>オーナー権限を持つGmailアドレスとパスワードを入力します。
+            <div class="screenshot-wrapper" style="display: flex; gap: 10px;">
+              <img src="images/media__1775950850452.png" alt="メールアドレス入力" style="width: 48%; margin: 0;">
+              <img src="images/media__1775950865687.png" alt="パスワード入力" style="width: 48%; margin: 0;">
+            </div>
+          </li>
+          <li>「Google AppSheet に再ログインしようとしています」という確認画面が出た場合は「次へ」を押します。
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775950886506.png" alt="同意画面">
+            </div>
+          </li>
+        </ol>
+
+        <h3>ステップ2：開発画面（エディタ）を開く</h3>
+        <ol>
+          <li>ログインが完了すると、作成済みのアプリ一覧（Recent Apps）が表示されます。「売上管理」をクリックします。
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775950931397.png" alt="アプリ一覧">
+            </div>
+          </li>
+          <li>アプリの開発画面（エディタ）が開きます。
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775950946189.png" alt="エディタ画面">
+            </div>
+          </li>
+        </ol>
+
+        <h3>ステップ3：新メンバーをアプリに招待（シェア）する</h3>
+        <p>※前提として「<a href="#section-2">2. 店舗とユーザーの登録手順</a>」により、アプリのスマホ画面側でユーザー登録を済ませておく必要があります。</p>
+        <ol>
+          <li>エディタ画面右上にある人型の <strong>「Share（共有）」アイコン</strong> をクリックすると、以下のような共有設定画面（Share）が開きます。
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775950957860.png" alt="共有メニュー">
+            </div>
+          </li>
+          <li>「Add emails or domains」の入力欄に、追加したい新メンバーのGoogleアカウント（Gmailアドレス）を入力します。右側の権限が「Use app」になっていることを確認して「Send」を押します。（※ロボット認証が出たらチェックを入れてください）
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775950987490.png" alt="アドレスを入力して送信">
+            </div>
+            <div style="margin-top: 1.5rem; padding: 1rem; background: #e0f2fe; border-left: 4px solid #3b82f6; border-radius: 4px;">
+              <strong style="color: #1e40af; display: block; margin-bottom: 0.5rem;">💡 右側の「Advanced（詳細設定）」がオン（青色）になっている場合</strong>
+              もし以下のような詳細メニューが表示された場合は、各項目が正しく設定されているか確認してから「Send」を押してください。
+              <ul style="margin-bottom: 0; color: #1e3a8a;">
+                <li><strong>Access（アクセス機能）:</strong> Use app</li>
+                <li><strong>In-app role（アプリ内権限）:</strong> User</li>
+                <li><strong>App version（バージョン）:</strong> Default</li>
+              </ul>
+              <div class="screenshot-wrapper" style="margin-top: 1rem;">
+                <img src="images/media__1775952742362.png" alt="詳細設定画面（Advanced）">
+              </div>
+            </div>
+          </li>
+          <li>リストに先ほどのアドレスが新たに追加され、「Invited（招待済み）」と表示されればシステムへのアクセス付与は完了です。「Done」を押して設定を閉じます。
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775952819779.png" alt="招待完了">
+            </div>
+          </li>
+        </ol>
+
+        <h3>ステップ4：アプリ用のURLを取得する</h3>
+        <p>アクセス権限を与え終わったら、新メンバーに送信するための「システムURL」をコピーします。</p>
+        <ol>
+           <li>共有設定（Share画面）の「リンクアイコン（コピー）」などを押して、アプリのアクセスURLを取得します。（または「Users > Links」などからInstall on mobileリンクを取得します）
+            <div class="screenshot-wrapper">
+              <img src="images/media__1775949676168.png" alt="アプリの共有リンクを取得">
+            </div>
+          </li>
+        </ol>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    const pwdInput = document.getElementById('pwd');
+    const modal = document.getElementById('password-modal');
+    const mainApp = document.getElementById('main-app');
+    const errMsg = document.getElementById('err');
+
+    function checkPwd() {
+      if(pwdInput.value === 'aiueoaiueo') {
+        modal.style.display = 'none';
+        mainApp.style.display = 'block';
+        window.scrollTo(0, 0);
+      } else {
+        errMsg.style.display = 'block';
+      }
+    }
+
+    // Handle Enter key
+    pwdInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        checkPwd();
+      }
+    });
+
+    // Handle focus on load
+    window.onload = () => pwdInput.focus();
+  </script>
+</body>
+</html>

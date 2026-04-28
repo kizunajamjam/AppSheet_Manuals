@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>売上管理システム 店長用マニュアル</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-title">📱 売上管理システム マニュアル</div>
+    <a href="index.html" class="home-link">ホームへ戻る</a>
+  </header>
+
+  <div class="container">
+    <h1>店長用 操作マニュアル</h1>
+    
+    <div class="toc">
+      <h3>目次</h3>
+      <ul>
+        <li><a href="#section-1">1. システムへのアクセス・ログイン</a></li>
+        <li><a href="#section-2">2. 画面の使い方</a></li>
+        <li><a href="#section-3">3. 売上入力手順</a></li>
+        <li><a href="#section-4">4. 入力内容の確認・修正・削除</a></li>
+        <li><a href="#section-5">5. トラブルシューティング</a></li>
+      </ul>
+    </div>
+
+    <section id="section-1" class="step-card">
+      <h2>1. システムへのアクセス・ログイン</h2>
+      <ol>
+        <li><strong>システムのURLを開く</strong><br>送付されたシステム用のURL（リンク）をタップしてブラウザで開きます。</li>
+        <li><strong>Googleアカウントでログイン</strong><br>「Googleでログイン（Sign in with Google）」等の画面が表示されたら、指定されたGoogleアカウント（メールアドレス）を選択、または入力します。</li>
+        <li><strong>アクセス許可</strong><br>「Accept（許可）」の画面が出た場合は、ボタンをタップして進みます。</li>
+      </ol>
+
+      <div class="alert alert-tip">
+        <div class="alert-icon">💡</div>
+        <div class="alert-content">
+          <strong>アクセスしやすいように設定する手順</strong>
+          ブラウザのメニューから「ホーム画面に追加」を選ぶと、スマートフォンの画面からワンタップで起動できるようになります。
+        </div>
+      </div>
+
+      <div class="alert alert-warning">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-content">
+          <strong>「画面が真っ白になる」場合</strong>
+          普段ご自身で使っている別のGoogleアカウントなどでログインしてしまうと、画面が表示されません。必ず指定されたアドレスでログインしてください。
+        </div>
+      </div>
+    </section>
+
+    <section id="section-2" class="step-card">
+      <h2>2. 画面の使い方</h2>
+      <p>画面下部のメニューボタンから各画面へ移動します。</p>
+      
+      <ul>
+        <li><strong>売上履歴（メイン画面）</strong><br>これまでに入力されたデータの一覧です。
+          <div class="screenshot-wrapper">
+            <img src="images/media__1775911195420_cropped.jpg" alt="売上履歴一覧画面">
+          </div>
+        </li>
+        <li><strong>「＋」ボタン</strong><br>新しく売上を追加するボタンです。右下の丸い青色のボタンです。</li>
+        <li><strong>更新ボタン（丸い矢印アイコン）</strong><br>最新の情報を手動で読み込むボタンです。画面右上に表示されます。</li>
+      </ul>
+    </section>
+
+    <section id="section-3" class="step-card">
+      <h2>3. 売上入力手順</h2>
+      <ol>
+        <li><strong>画面の「＋（追加ボタン）」</strong> をタップします。</li>
+        <li>必要な情報を入力・選択します。
+          <div class="screenshot-wrapper">
+            <img src="images/media__1775911195429_cropped.jpg" alt="売上入力フォーム画面">
+          </div>
+          <ul>
+            <li><strong>入店時間</strong>: フォームを開いた今の時間が自動で入ります（変更可能です）。</li>
+            <li><strong>売上金額</strong>: 売上高を数字で入力してください。</li>
+            <li><strong>支払方法</strong>: 「現金」「カード」「Pay」から1つタップして選びます。</li>
+          </ul>
+        </li>
+        <li><strong>「Save（保存）」</strong> ボタンをタップします。</li>
+        <li>一覧にデータが追加されていれば完了です。</li>
+      </ol>
+    </section>
+
+    <section id="section-4" class="step-card">
+      <h2>4. 入力内容の確認・修正・削除</h2>
+      
+      <h3>詳しい内容を確認する</h3>
+      <p>「売上履歴」のリストからデータをタップすると、詳細が表示されます。</p>
+      <div class="screenshot-wrapper">
+        <img src="images/media__1775911195409_cropped.jpg" alt="詳細画面">
+      </div>
+
+      <h3>修正する・削除する</h3>
+      <p>詳細画面を開いた状態で、修正や削除を行うことができます。</p>
+
+      <div class="alert alert-warning">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-content">
+          <strong>ご自身で修正・削除ができるのは「当日のみ」です</strong>
+          入力したその日のうち（当日）しか修正・削除ができません。<br>
+          翌日以降に間違いに気づいた場合は、システムへの書き込みがロックされます。その際はシステム管理者へご連絡いただき、訂正をご依頼ください。
+        </div>
+      </div>
+    </section>
+
+    <section id="section-5" class="step-card">
+      <h2>5. トラブルシューティング</h2>
+      
+      <h3>Q. 電波がない場所でも入力できますか？</h3>
+      <p>A. 画面を開いていれば入力操作自体は可能です。その場では「送信待ち」の状態になります。電波の良い場所に戻った際に、右上の<strong>「更新ボタン（丸い矢印）」</strong>を押してデータを送信してください。</p>
+
+      <h3>Q. エラーが出て保存（Save）が押せません</h3>
+      <p>A. 売上金額など、必須項目が空になっているとエラーになります。警告が出ている項目を確認してください。</p>
+    </section>
+
+  </div>
+</body>
+</html>

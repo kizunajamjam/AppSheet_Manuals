@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppSheet アプリ複製（コピー）マニュアル</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* 追加のカスタマイズスタイル */
+    body {
+      background-color: #f8fafc;
+    }
+    .header-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .header-banner h1 {
+      font-size: 2.1rem;
+      margin-bottom: 1rem;
+      color: #1d4ed8;
+    }
+    .header-banner p {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #334155;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .warning-box {
+      background-color: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 1rem 1.5rem;
+      margin-bottom: 2rem;
+      border-radius: 4px;
+      color: #92400e;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <div class="header-banner">
+      <h1>🚀 システム独立のための<br>アプリ複製（コピー）手順</h1>
+      <p>この手順は「共有されたアプリを複製し、ご自身の専用システムとして独立させる」ための、最初で最後の一回だけ行う作業です。</p>
+    </div>
+
+    <div class="warning-box">
+      <strong>⚠️ はじめに：</strong> 必ずご自身のGoogleアカウントでAppSheet（appsheet.com）にログインした状態で以下の作業を進めてください。この作業を行うことで、譲渡元のデータとは完全に切り離された「独自のデータベース」があなたのGoogleドライブ内に構築されます。
+    </div>
+
+    <section class="step-card">
+      <h2>1. アプリ一覧画面へ移動する</h2>
+      <p>まずはアプリの一覧画面を開く必要があります。現在アプリの開発画面（エディタ）が開いている場合は、画面左上の <strong>赤枠で囲われたAppSheetのロゴ</strong> をクリックして「My Apps（アプリ一覧）」の画面に遷移してください。</p>
+      <div class="screenshot-wrapper">
+        <img src="images/media__1776164666509.jpg" alt="エディタ画面から一覧へ戻る">
+      </div>
+    </section>
+
+    <section class="step-card">
+      <h2>2. コピー機能の呼び出し</h2>
+      <p>アプリの一覧画面（Recent または Shared with me）にある「売上管理」の右端にある <strong>「︙（3つの点）」</strong> をクリックし、メニューの中から <strong>「Copy（コピー）」</strong> を選択します。</p>
+      <div class="screenshot-wrapper">
+        <img src="images/media__1776164666486.jpg" alt="コピーボタンの選択">
+      </div>
+    </section>
+
+    <section class="step-card">
+      <h2>3. アプリの名前と保存先の設定</h2>
+      <p>「Copy app」という画面が開きますので、以下の通り設定してコピーを開始します。</p>
+      <ol>
+        <li><strong>App name：</strong> 新しいシステムの名前を入力します（例：『株式会社◯◯ 売上管理システム』など。ログインした各店舗のスタッフ全員から見えるアプリ名になります）。</li>
+        <li><strong>Category：</strong> 「Other」または「Sales & CRM」を選択します（どれでも構いません）。</li>
+        <li><strong>Save app to：</strong> 初めから <strong>「google」</strong> になっていることを確認します（※ここが非常に重要です）。</li>
+        <li>最後に右下の <strong>「Copy app」</strong> という青いボタンをクリックします。設定の構築に数分ほど時間がかかりますのでこのままお待ちください。</li>
+      </ol>
+      <div class="screenshot-wrapper">
+        <img src="images/media__1776164666498.jpg" alt="コピー設定画面">
+      </div>
+    </section>
+
+    <section class="step-card">
+      <h2>4. 複製の完了と確認</h2>
+      <p>無事に設定が終わると、新しく名付けたアプリの開発画面（エディタ）が自動で開きます。</p>
+      <p>左上のロゴ横に <strong>「あなたが新しく付けたアプリ名」</strong> が表示されていれば、複製と独立作業は完全に成功です！🎉</p>
+      <div class="screenshot-wrapper">
+        <img src="images/media__1776164666470.jpg" alt="新しいアプリの画面">
+      </div>
+      <div style="margin-top: 1.5rem; padding: 1rem; background: #ecfdf5; border-left: 4px solid #10b981; border-radius: 4px; color: #065f46;">
+        <strong>✅ この後の運用について</strong><br>
+        あなたのGoogleドライブ内に、裏側のデータベースとなる「新しいスプレッドシート」が自動生成されました。<br>
+        この新しいアプリとスプレッドシートは、大元の作成者（譲渡元の環境）とは完全に分断されており一切紐付いていません。<br>
+        さっそく管理者用マニュアルに沿って、ご自身の組織の店長さんの登録などを開始してください！
+      </div>
+      <div style="margin-top: 1rem; padding: 1rem; background: #fef2f2; border-left: 4px solid #ef4444; border-radius: 4px; color: #991b1b;">
+        <strong>🚫 【最重要】裏側のスプレッドシートの取り扱いに関する警告</strong><br>
+        あなたのGoogleドライブ内に自動で作られた設定用のスプレッドシートが、アプリを直接動かしている「心臓部」です。<br>
+        <strong>このスプレッドシートのファイルを削除したり、中のシート名や列の名前を直接書き換えたりすると、アプリがエラーを起こしシステムが完全に壊れてしまいます。</strong><br>
+        ※毎日の運用におけるデータの登録や修正作業は、必ず「直接スプレッドシートを触るのではなく、AppSheetアプリの画面上を通して」行うようにしてください。
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
